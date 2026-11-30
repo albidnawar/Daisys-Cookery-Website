@@ -1,20 +1,8 @@
-import { getCurrentAdmin } from "@/lib/admin/auth";
+import { requireModulePage } from "@/lib/admin/auth";
 import { OrderManagerClient } from "@/components/admin/OrderManagerClient";
 
 export default async function OrderManagerPage() {
-  const admin = await getCurrentAdmin();
-  if (!admin) return null;
-
-  if (admin.roleName !== "owner") {
-    return (
-      <div>
-        <h1 className="mb-2 font-display text-3xl font-semibold text-brand-chocolate">Order Manager</h1>
-        <p className="font-body text-sm text-brand-chocolate/60">
-          Filtering, bulk-editing, and deleting orders is managed by an owner.
-        </p>
-      </div>
-    );
-  }
+  await requireModulePage("order_manager");
 
   return (
     <div>

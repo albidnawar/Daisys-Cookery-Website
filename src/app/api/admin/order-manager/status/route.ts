@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { revalidateTag } from "next/cache";
-import { requireOwner, AdminAuthError } from "@/lib/admin/auth";
+import { requireModule, AdminAuthError } from "@/lib/admin/auth";
 import { ALL_ORDER_STATUSES } from "@/lib/admin/kanbanColumns";
 import { bulkUpdateOrderStatus } from "@/lib/admin/orderManager";
 import { ORDERS_KANBAN_TAG } from "@/lib/admin/ordersAdmin";
@@ -9,10 +9,10 @@ const VALID_STATUSES = ALL_ORDER_STATUSES.map((s) => s.value);
 
 export async function PATCH(request: NextRequest) {
   try {
-    await requireOwner();
+    await requireModule("order_manager");
   } catch (error) {
     if (error instanceof AdminAuthError) {
-      return NextResponse.json({ error: "Owner access required" }, { status: 403 });
+      return NextResponse.json({ error: "Not authorized" }, { status: 401 });
     }
     throw error;
   }

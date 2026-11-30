@@ -1,17 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { revalidateTag } from "next/cache";
-import { requireOwner, AdminAuthError } from "@/lib/admin/auth";
+import { requireModule, AdminAuthError } from "@/lib/admin/auth";
 import { listOrdersForManager, deleteOrders } from "@/lib/admin/orderManager";
 import { ORDERS_KANBAN_TAG } from "@/lib/admin/ordersAdmin";
 import type { OrderStatus } from "@/lib/types/domain";
 
 async function guard() {
   try {
-    await requireOwner();
+    await requireModule("order_manager");
     return null;
   } catch (error) {
     if (error instanceof AdminAuthError) {
-      return NextResponse.json({ error: "Owner access required" }, { status: 403 });
+      return NextResponse.json({ error: "Not authorized" }, { status: 401 });
     }
     throw error;
   }
