@@ -112,9 +112,6 @@ export default async function Home() {
                 <p className="font-display text-xl font-medium text-brand-chocolate">
                   {cake.name}
                 </p>
-                <p className="font-body text-sm text-brand-chocolate/70">
-                  ৳{cake.basePrice.toLocaleString("en-BD")} / lb
-                </p>
               </Link>
             </Card>
           ))}

@@ -62,7 +62,7 @@ export function SiteHeader({ customerEmail }: { customerEmail?: string | null })
         </nav>
 
         {!isOrderForm && (
-          <LinkButton href="/browse" className="ml-auto hidden md:inline-flex">
+          <LinkButton href="/order-form" className="ml-auto hidden md:inline-flex">
             Order a cake
           </LinkButton>
         )}
@@ -103,7 +103,7 @@ export function SiteHeader({ customerEmail }: { customerEmail?: string | null })
           >
             {accountLink.label}
           </Link>
-          <LinkButton href="/browse" className="mt-2 w-full">
+          <LinkButton href="/order-form" className="mt-2 w-full">
             Order a cake
           </LinkButton>
         </nav>
